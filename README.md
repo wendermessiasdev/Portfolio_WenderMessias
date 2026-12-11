@@ -34,6 +34,7 @@ Depois, acesse [http://localhost:8000](http://localhost:8000) no navegador. Tamb
 - `script/` — comportamento do menu de navegação.
 - `assets/` — fotos, ícones, imagens e vídeos dos projetos.
 - `img/` — logotipos e favicon.
+- `assets/assinatura-messias-dev.svg` — assinatura exibida no rodapé, com frase e e-mail de contato.
 
 ## Contato
 
