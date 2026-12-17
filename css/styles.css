@@ -77,6 +77,16 @@ p:not(:last-of-type),
   border-radius: 0.5rem;
   outline: none;
   background: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 0.6rem 1.4rem rgba(2, 7, 62, 0.16);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn.btn-primary {
@@ -157,12 +167,33 @@ p:not(:last-of-type),
 }
 
 .navbar .navbar__content .navbar__links a {
+  position: relative;
   display: inline-block;
   padding: 2rem;
+  transition: color 180ms ease;
 }
 
-.navbar .navbar__content .navbar__links a:hover {
+.navbar .navbar__content .navbar__links a::after {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.3rem;
+  left: 2rem;
+  height: 0.2rem;
+  background-color: var(--tertiary-color);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.navbar .navbar__content .navbar__links a:hover,
+.navbar .navbar__content .navbar__links a:focus-visible {
   color: var(--tertiary-color);
+}
+
+.navbar .navbar__content .navbar__links a:hover::after,
+.navbar .navbar__content .navbar__links a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .navbar .navbar__content .navbar__mobile,
@@ -181,6 +212,32 @@ p:not(:last-of-type),
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes carousel-image-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.has-scroll-reveal .scroll-reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 600ms ease,
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.has-scroll-reveal .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 header {
@@ -213,24 +270,6 @@ header .header__right .header__image {
   line-height: 0;
   isolation: isolate;
   animation: hero-enter 650ms 120ms ease-out both;
-}
-
-header .header__right .header__image::before {
-  position: absolute;
-  inset: -1.2rem;
-  z-index: -1;
-  border-radius: 1.6rem;
-  background: linear-gradient(
-    135deg,
-    rgba(166, 177, 225, 0.9),
-    rgba(137, 70, 255, 0.58) 55%,
-    rgba(2, 7, 62, 0.28)
-  );
-  content: "";
-  filter: blur(3rem);
-  opacity: 0.9;
-  pointer-events: none;
-  transform: scale(0.94);
 }
 
 header .header__right .header__image::after {
@@ -404,6 +443,10 @@ header .header__right .header__image .background {
   height: 100%;
   background-color: var(--carousel-background);
   object-fit: contain;
+}
+
+.project-carousel__image.is-entering {
+  animation: carousel-image-enter 380ms ease both;
 }
 
 .project-carousel__placeholder {
@@ -873,5 +916,10 @@ footer .footer__content .footer__copyright {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .has-scroll-reveal .scroll-reveal {
+    opacity: 1;
+    transform: none;
   }
 }

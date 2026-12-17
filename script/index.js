@@ -89,9 +89,11 @@ function initializeProjectCarousel(carousel, slides) {
     placeholder.setAttribute("aria-label", `Captura de ${slide.titulo} não disponível`);
     image.hidden = true;
     image.alt = `${slide.titulo}: ${slide.descricao}`;
+    image.classList.remove("is-entering");
     image.onload = () => {
       image.hidden = false;
       placeholder.hidden = true;
+      image.classList.add("is-entering");
     };
     image.onerror = () => {
       image.hidden = true;
@@ -213,3 +215,27 @@ document.querySelectorAll("[data-project-carousel]").forEach((carousel) => {
     projectSlides[carousel.dataset.projectCarousel]
   );
 });
+
+const revealTargets = document.querySelectorAll(
+  "#about, .skills__content > .tertiary-title, .skills__content > .description, .skills__item, .projects__content, .projects ul > li, #footer .footer__content"
+);
+
+if ("IntersectionObserver" in window && revealTargets.length > 0) {
+  document.documentElement.classList.add("has-scroll-reveal");
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("scroll-reveal");
+    element.style.setProperty("--reveal-delay", `${(index % 3) * 80}ms`);
+    revealObserver.observe(element);
+  });
+}
